@@ -1,9 +1,11 @@
 import pytest
-from helpers.data_generator import register_new_courier_and_return_login_password
+from helpers.api_helpers import register_new_courier_and_return_login_password
+from helpers.data_generator import generate_random_string
 from api.courier_api import CourierAPI
 
 @pytest.fixture
 def create_and_delete_courier():
+    """Фикстура: создаёт курьера и удаляет после теста"""
     courier_data = register_new_courier_and_return_login_password()
     if courier_data:
         login, password, first_name = courier_data
@@ -17,7 +19,8 @@ def create_and_delete_courier():
         yield None
 
 @pytest.fixture
-def order_data():
+def generate_order_data():
+    """Фикстура с динамическими данными для заказа"""
     return {
         "first_name": "Naruto",
         "last_name": "Uchiha",

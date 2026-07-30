@@ -1,8 +1,10 @@
+import allure
 import requests
-BASE_URL = "https://qa-scooter.praktikum-services.ru"
+from config import BASE_URL
 
 class OrdersAPI:
     @staticmethod
+    @allure.step("Создание заказа для {first_name} {last_name}")
     def create_order(first_name, last_name, address, metro_station, phone,
                      rent_time, delivery_date, comment, color=None):
         payload = {
@@ -20,6 +22,7 @@ class OrdersAPI:
         return requests.post(f'{BASE_URL}/api/v1/orders', json=payload)
 
     @staticmethod
+    @allure.step("Получение списка заказов")
     def get_orders(courier_id=None, nearest_station=None, limit=30, page=0):
         params = {"limit": limit, "page": page}
         if courier_id:
