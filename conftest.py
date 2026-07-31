@@ -1,12 +1,12 @@
 import pytest
-from helpers.api_helpers import register_new_courier_and_return_login_password
+from api.api_helpers import ApiHelpers
 from helpers.data_generator import generate_random_string
 from api.courier_api import CourierAPI
 
 @pytest.fixture
 def create_and_delete_courier():
     """Фикстура: создаёт курьера и удаляет после теста"""
-    courier_data = register_new_courier_and_return_login_password()
+    courier_data = ApiHelpers.register_new_courier_and_return_login_password()
     if courier_data:
         login, password, first_name = courier_data
         yield {"login": login, "password": password, "first_name": first_name}
@@ -22,12 +22,12 @@ def create_and_delete_courier():
 def generate_order_data():
     """Фикстура с динамическими данными для заказа"""
     return {
-        "first_name": "Naruto",
-        "last_name": "Uchiha",
-        "address": "Konoha, 142 apt.",
-        "metro_station": "4",
-        "phone": "+7 800 355 35 35",
+        "first_name": generate_random_string(8),
+        "last_name": generate_random_string(8),
+        "address": f"ул. {generate_random_string(10)}, д. {generate_random_string(2)}",
+        "metro_station": str(generate_random_string(2)),
+        "phone": f"+7 {generate_random_string(10)}",
         "rent_time": 5,
-        "delivery_date": "2026-07-30",
-        "comment": "Saske, come back to Konoha"
+        "delivery_date": "2026-07-31",
+        "comment": "Тестовый заказ"
     }
